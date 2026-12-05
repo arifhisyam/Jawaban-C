@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WA Gateway</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>WA Gateway</h1>
+    <p id="status" class="badge">Menghubungkan...</p>
+
+    <form id="formPassword" hidden>
+      <input id="password" type="password" placeholder="Password admin" required>
+      <button>Masuk</button>
+    </form>
+
+    <section id="login" hidden>
+      <img id="qr" alt="Kode QR login WhatsApp">
+      <ol>
+        <li>Buka WhatsApp di HP</li>
+        <li>Pilih <b>Perangkat Tertaut</b></li>
+        <li>Ketuk <b>Tautkan Perangkat</b>, lalu scan QR</li>
+      </ol>
+    </section>
+
+    <section id="dashboard" hidden>
+      <p>Login sebagai <b id="nomor"></b></p>
+      <form id="formKirim">
+        <input id="tujuan" inputmode="numeric" placeholder="Nomor tujuan (08xxx)" required>
+        <textarea id="pesan" rows="4" placeholder="Tulis pesan" required></textarea>
+        <button>Kirim Pesan</button>
+      </form>
+      <p id="hasil" role="status"></p>
+      <button id="logout" class="danger">Logout</button>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
